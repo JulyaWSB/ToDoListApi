@@ -1,0 +1,6 @@
+@sistema_de_gerenciamento_de_tarefas_HostAddress = http://localhost:5010
+
+GET {{sistema_de_gerenciamento_de_tarefas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,12 @@
+# Ignore arquivos e pastas do Visual Studio
+.vs/
+*.user
+*.suo
+
+# Ignore builds
+bin/
+obj/
+
+# Outros arquivos temporários
+*.log
+*.tmp
