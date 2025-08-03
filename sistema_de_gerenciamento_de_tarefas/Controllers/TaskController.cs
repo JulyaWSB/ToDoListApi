@@ -18,10 +18,14 @@ namespace sistema_de_gerenciamento_de_tarefas.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] CreateTaskDto dto)
         {
-            Domain.Entities.Task createdTask = await _taskService.CreateAsync(dto);
-            return Created("", createdTask);
+            var result = await _taskService.CreateAsync(dto);
+
+            if (!result.Success)
+                return BadRequest(new { message = result.Message });
+
+            return Created(string.Empty, result.Data);
         }
 
-    }
+    }   
 
 }

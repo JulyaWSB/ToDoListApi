@@ -1,22 +1,35 @@
 ﻿using sistema_de_gerenciamento_de_tarefas.Aplication.DTOs.Task;
+using sistema_de_gerenciamento_de_tarefas.Aplication.Responses;
 using sistema_de_gerenciamento_de_tarefas.Domain.Interfaces.Task;
 
 namespace sistema_de_gerenciamento_de_tarefas.Aplication.Services
 {
     public class TaskService : ITaskService
     {
-        public async Task<Domain.Entities.Task> CreateAsync(CreateTaskDto taskDto)
+        private readonly ITaskRepository _taskRepository;
+
+        public TaskService(ITaskRepository taskRepository)
         {
-            await Task.Delay(100);
-            var task = new Domain.Entities.Task
+            _taskRepository = taskRepository;
+        }
+
+        public async Task<ServiceResult<int>> CreateAsync(CreateTaskDto taskDto)
+        {
             {
-                Id = 1,
-                Title = taskDto.Title,
-                Description = taskDto.Description,
-                ExpiredAt = taskDto.ExpiredAt,
-                Status = taskDto.Status
-            };
-            return task;
+                try
+                {
+                    if (taskDto == null)
+                        return ServiceResult<int>.Fail("Dados da tarefa inválidos.");
+
+                    int createdTaskId = await _taskRepository.CreateAsync(taskDto);
+
+                    return ServiceResult<int>.Ok(createdTaskId, "Tarefa criada com sucesso.");
+                }
+                catch (Exception ex)
+                {
+                    return ServiceResult<int>.Fail($"Erro ao criar a tarefa: {ex.Message}");
+                }
+            }
         }
     }
 }
