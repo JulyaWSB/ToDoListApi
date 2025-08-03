@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("sistema_de_gerenciamento_de_tarefas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b64389cc5a8ee2cb5d6cac208253bcee604b7d74")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+552de4a01666e9e4d99aed7187949b903878f3f0")]
 [assembly: System.Reflection.AssemblyProductAttribute("sistema_de_gerenciamento_de_tarefas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("sistema_de_gerenciamento_de_tarefas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
