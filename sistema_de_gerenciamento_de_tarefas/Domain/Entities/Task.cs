@@ -8,6 +8,7 @@
         public DateTime ExpiredAt { get; set; }  
         public Enums.Task.TaskStatus Status { get; set; }
         public Enums.Task.TaskPriority Priority { get; set; }
+        public string UserId { get; set; }
 
     }
 }

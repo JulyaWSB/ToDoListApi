@@ -2,7 +2,7 @@
   {
     "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.TaskController",
     "Method": "Create",
-    "RelativePath": "api/Task",
+    "RelativePath": "task",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -18,7 +18,7 @@
   {
     "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.TaskController",
     "Method": "Update",
-    "RelativePath": "api/Task",
+    "RelativePath": "task",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -34,7 +34,7 @@
   {
     "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.TaskController",
     "Method": "GetById",
-    "RelativePath": "api/Task/{id}",
+    "RelativePath": "task/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -42,6 +42,111 @@
       {
         "Name": "id",
         "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.TaskController",
+    "Method": "Delete",
+    "RelativePath": "task/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.TaskController",
+    "Method": "GetAll",
+    "RelativePath": "task/get-all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "currentPage",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.UserController",
+    "Method": "Create",
+    "RelativePath": "user",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "sistema_de_gerenciamento_de_tarefas.Aplication.DTOs.User.CreateUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.UserController",
+    "Method": "Update",
+    "RelativePath": "user",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "sistema_de_gerenciamento_de_tarefas.Aplication.DTOs.User.UpdateUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.UserController",
+    "Method": "GetUser",
+    "RelativePath": "user",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.UserController",
+    "Method": "Delete",
+    "RelativePath": "user",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "sistema_de_gerenciamento_de_tarefas.Controllers.UserController",
+    "Method": "Login",
+    "RelativePath": "user/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginDto",
+        "Type": "sistema_de_gerenciamento_de_tarefas.Aplication.DTOs.User.LoginDto",
         "IsRequired": true
       }
     ],
