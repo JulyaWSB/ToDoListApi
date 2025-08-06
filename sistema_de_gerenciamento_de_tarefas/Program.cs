@@ -17,7 +17,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();        
+builder.Services.AddSwaggerGen();
+
+// CORS
+var corsPolicyName = "AllowAll";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: corsPolicyName,
+        policy =>
+        {
+             policy.AllowAnyOrigin()
+                   .AllowAnyHeader()
+                   .AllowAnyMethod();  
+        });
+});
 
 // mappers
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMapperProfile>());
@@ -67,6 +81,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors(corsPolicyName);
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -138,7 +138,7 @@ namespace sistema_de_gerenciamento_de_tarefas.Aplication.Services
             }
         }
 
-        public async Task<ServiceResult<TaskListResponseDto>> GetAllAsync(int pageSize, int currentPage, string email)
+        public async Task<ServiceResult<TaskListResponseDto>> GetAllAsync(int pageSize, int currentPage, string email, FilterTaskDto filterTaskDto)
         {
             try
             {
@@ -147,7 +147,7 @@ namespace sistema_de_gerenciamento_de_tarefas.Aplication.Services
                 if (user == null)
                     return ServiceResult<TaskListResponseDto>.Fail(userNotFoundMessage);
 
-                var response = await _taskRepository.GetAll(pageSize, currentPage, user.Id);
+                var response = await _taskRepository.GetAll(pageSize, currentPage, user.Id, filterTaskDto);
 
                 return ServiceResult<TaskListResponseDto>.Ok(response);
             }

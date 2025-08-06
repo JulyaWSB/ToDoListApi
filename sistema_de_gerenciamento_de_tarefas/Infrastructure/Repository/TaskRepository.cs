@@ -1,7 +1,9 @@
 ﻿using Dapper;
 using sistema_de_gerenciamento_de_tarefas.Aplication.DTOs;
 using sistema_de_gerenciamento_de_tarefas.Aplication.DTOs.Task;
+using sistema_de_gerenciamento_de_tarefas.Domain.Enums.Task;
 using sistema_de_gerenciamento_de_tarefas.Domain.Interfaces.Task;
+using System.Text;
 
 namespace sistema_de_gerenciamento_de_tarefas.Infrastructure.Repository
 {
@@ -143,32 +145,69 @@ namespace sistema_de_gerenciamento_de_tarefas.Infrastructure.Repository
             }
         }
 
-        public async Task<TaskListResponseDto> GetAll(int pageSize, int currentPage, string userId)
+        public async Task<TaskListResponseDto> GetAll(int pageSize, int currentPage, string userId, FilterTaskDto filter)
         {
             try
             {
                 var offset = (currentPage - 1) * pageSize;
 
-                var query = @"
-                    SELECT * 
-                    FROM task.tasks 
-                    WHERE userId = @UserId 
-                    ORDER BY expiredAt 
-                    OFFSET @Offset ROWS 
-                    FETCH NEXT @PageSize ROWS ONLY;
+                var sqlBuilder = new StringBuilder();
+                sqlBuilder.AppendLine("SELECT * FROM task.tasks WHERE userId = @UserId");
 
-                    SELECT COUNT(*) 
-                    FROM task.tasks 
-                    WHERE userId = @UserId;";
+                var parameters = new DynamicParameters();
+                parameters.Add("UserId", userId);
+                parameters.Add("Offset", offset);
+                parameters.Add("PageSize", pageSize);
+
+                if (filter != null)
+                {
+                    if (!string.IsNullOrWhiteSpace(filter.Title))
+                    {
+                        sqlBuilder.AppendLine("AND title ILIKE @Title");
+                        parameters.Add("Title", $"%{filter.Title}%");
+                    }
+
+                    if (filter.Priority != null)
+                    {
+                        sqlBuilder.AppendLine("AND priority = @Priority");
+                        parameters.Add("Priority", filter.Priority.ToString());
+                    }
+
+                    if (filter.Status != null)
+                    {
+                        sqlBuilder.AppendLine("AND status = @Status");
+                        parameters.Add("Status", filter.Status.ToString());
+                    }
+                }
+
+                sqlBuilder.AppendLine("ORDER BY expiredAt");
+                sqlBuilder.AppendLine("OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;");
+
+                var countBuilder = new StringBuilder();
+                countBuilder.AppendLine("SELECT COUNT(*) FROM task.tasks WHERE userId = @UserId");
+
+                if (filter != null)
+                {
+                    if (!string.IsNullOrWhiteSpace(filter.Title))
+                    {
+                        countBuilder.AppendLine("AND title ILIKE @Title");
+                    }
+
+                    if (filter.Priority != null)
+                    {
+                        countBuilder.AppendLine("AND priority = @Priority");
+                    }
+
+                    if (filter.Status != null)
+                    {
+                        countBuilder.AppendLine("AND status = @Status");
+                    }
+                }
+
+                var finalQuery = sqlBuilder.ToString() + "\n" + countBuilder.ToString();
 
                 using var connection = _context.CreateConnection();
-
-                using var multi = await connection.QueryMultipleAsync(query, new
-                {
-                    UserId = userId,
-                    Offset = offset,
-                    PageSize = pageSize
-                });
+                using var multi = await connection.QueryMultipleAsync(finalQuery, parameters);
 
                 var tasks = (await multi.ReadAsync<Domain.Entities.Task>()).ToList();
                 var totalCount = await multi.ReadFirstAsync<int>();
